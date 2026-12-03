@@ -1,0 +1,462 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student ID Card Generator</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    padding: 25px;
+}
+
+h1 {
+    text-align: center;
+    color: #173b69;
+    margin-bottom: 25px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.form-box, .preview {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #0001;
+}
+
+h2 {
+    color: #173b69;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin: 12px 0 6px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+button {
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+    background: #1763ad;
+    flex: 1;
+}
+
+.clear {
+    background: #dc3545;
+}
+
+/* ID CARD */
+
+.card {
+    width: 100%;
+    max-width: 340px;
+    height: 490px;
+    margin: 15px auto;
+    border: 2px solid #173b69;
+    border-radius: 12px;
+    overflow: hidden;
+    background: white;
+    position: relative;
+    color: #222;
+}
+
+.card-header {
+    background: #173b69;
+    color: white;
+    text-align: center;
+    padding: 17px 8px;
+}
+
+.card-header h3 {
+    font-size: 19px;
+}
+
+.card-header p {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.photo {
+    width: 105px;
+    height: 115px;
+    object-fit: cover;
+    display: block;
+    margin: 18px auto 10px;
+    border: 3px solid #173b69;
+    border-radius: 5px;
+    background: #eee;
+}
+
+.name {
+    text-align: center;
+    color: #173b69;
+    font-size: 19px;
+    font-weight: bold;
+    padding: 5px;
+}
+
+.course {
+    text-align: center;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.details {
+    padding: 10px 18px;
+    font-size: 12px;
+    line-height: 2;
+}
+
+.details strong {
+    color: #173b69;
+}
+
+.card-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 12px;
+    text-align: center;
+    background: #173b69;
+    color: white;
+    font-size: 11px;
+}
+
+/* BACK CARD */
+
+.back-title {
+    background: #173b69;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.signature {
+    display: block;
+    width: 100px;
+    height: 45px;
+    object-fit: contain;
+    margin: 5px auto;
+}
+
+.signature-area {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 12px;
+}
+
+.note {
+    text-align: center;
+    font-size: 11px;
+    margin-top: 35px;
+    padding: 10px;
+}
+
+@media(max-width: 750px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    h1, .form-box, .preview h2 {
+        display: none;
+    }
+
+    .container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .preview {
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .card {
+        margin: 0;
+        page-break-inside: avoid;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Student ID Card Generator</h1>
+
+<div class="container">
+
+<!-- FORM SECTION -->
+
+<div class="form-box">
+
+<h2>Enter Information</h2>
+
+<label>Full Name</label>
+<input type="text" id="name" placeholder="Enter full name">
+
+<label>ID Number</label>
+<input type="text" id="id" placeholder="STU-2026-001">
+
+<label>Course / Designation</label>
+<input type="text" id="course" placeholder="B.Tech CSE">
+
+<label>Department</label>
+<input type="text" id="department" placeholder="Computer Science">
+
+<label>Date of Birth</label>
+<input type="date" id="dob">
+
+<label>Blood Group</label>
+<input type="text" id="blood" placeholder="O+">
+
+<label>Phone Number</label>
+<input type="tel" id="phone" placeholder="9876543210">
+
+<label>Email</label>
+<input type="email" id="email" placeholder="example@email.com">
+
+<label>Valid Until</label>
+<input type="date" id="valid">
+
+<label>Institution / Company</label>
+<input type="text" id="institution" placeholder="ABC Institute">
+
+<label>Address</label>
+<input type="text" id="address" placeholder="Enter address">
+
+<label>Upload Photo</label>
+<input type="file" id="photo" accept="image/*">
+
+<label>Upload Signature</label>
+<input type="file" id="sign" accept="image/*">
+
+<div class="buttons">
+<button class="clear" onclick="clearForm()">Clear Form</button>
+<button onclick="window.print()">Print ID Card</button>
+</div>
+
+</div>
+
+<!-- PREVIEW SECTION -->
+
+<div class="preview">
+
+<h2>Live Preview - Front Side</h2>
+
+<div class="card">
+
+<div class="card-header">
+<h3 id="p-institution">YOUR INSTITUTION</h3>
+<p>STUDENT IDENTIFICATION CARD</p>
+</div>
+
+<img id="p-photo" class="photo" alt="Student Photo">
+
+<div class="name" id="p-name">FULL NAME</div>
+
+<div class="course" id="p-course">
+Course / Designation
+</div>
+
+<div class="details">
+
+<div><strong>ID:</strong> <span id="p-id">STU-0000</span></div>
+
+<div><strong>Department:</strong> <span id="p-department">Department</span></div>
+
+<div><strong>Phone:</strong> <span id="p-phone">Phone number</span></div>
+
+</div>
+
+<div class="card-footer">
+IDENTIFICATION CARD
+</div>
+
+</div>
+
+<h2>Back Side</h2>
+
+<div class="card">
+
+<div class="back-title">
+<h3>INFORMATION</h3>
+</div>
+
+<div class="details">
+
+<p><strong>Date of Birth:</strong> <span id="p-dob">—</span></p>
+
+<p><strong>Blood Group:</strong> <span id="p-blood">—</span></p>
+
+<p><strong>Email:</strong> <span id="p-email">—</span></p>
+
+<p><strong>Address:</strong> <span id="p-address">—</span></p>
+
+<p><strong>Valid Until:</strong> <span id="p-valid">—</span></p>
+
+</div>
+
+<div class="signature-area">
+
+<img id="p-sign" class="signature" alt="Signature">
+
+<hr style="width:60%; margin:auto">
+
+<p>Authorized Signature</p>
+
+</div>
+
+<div class="note">
+If found, please return to the issuing institution.
+</div>
+
+<div class="card-footer">
+STUDENT IDENTITY CARD
+</div>
+
+</div>
+
+</div>
+</div>
+
+<script>
+
+// Input fields and preview elements
+const fields = [
+    "name", "id", "course", "department",
+    "dob", "blood", "phone", "email",
+    "valid", "institution", "address"
+];
+
+// Update live preview
+fields.forEach(field => {
+
+    document.getElementById(field).addEventListener("input", function() {
+
+        const preview = document.getElementById("p-" + field);
+
+        if (preview) {
+            preview.textContent = this.value || getDefault(field);
+        }
+
+    });
+
+});
+
+// Default values
+function getDefault(field) {
+
+    const defaults = {
+        name: "FULL NAME",
+        id: "STU-0000",
+        course: "Course / Designation",
+        department: "Department",
+        phone: "Phone number",
+        institution: "YOUR INSTITUTION"
+    };
+
+    return defaults[field] || "—";
+}
+
+// Upload photo
+document.getElementById("photo").addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    if (file && file.type.startsWith("image/")) {
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+            document.getElementById("p-photo").src = e.target.result;
+        };
+
+        reader.readAsDataURL(file);
+    }
+
+});
+
+// Upload signature
+document.getElementById("sign").addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    if (file && file.type.startsWith("image/")) {
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+            document.getElementById("p-sign").src = e.target.result;
+        };
+
+        reader.readAsDataURL(file);
+    }
+
+});
+
+// Clear form
+function clearForm() {
+
+    fields.forEach(field => {
+        document.getElementById(field).value = "";
+
+        const preview = document.getElementById("p-" + field);
+
+        if (preview) {
+            preview.textContent = getDefault(field);
+        }
+    });
+
+    document.getElementById("photo").value = "";
+    document.getElementById("sign").value = "";
+
+    document.getElementById("p-photo").removeAttribute("src");
+    document.getElementById("p-sign").removeAttribute("src");
+
+}
+
+</script>
+
+</body>
+</html>
